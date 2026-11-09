@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sneaky Audio Player</title>
+<style>
+  :root { --bg:#99d9ea; --ink:#1b1b1b; --on:#0f7f95; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:.7rem .8rem .5rem; width:14rem; background:var(--bg); color:var(--ink);
+         font:400 .85rem/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  h1 { margin:0 0 .7rem; text-align:center; font-size:1.15rem; font-weight:400; white-space:nowrap; }
+  main { display:flex; flex-direction:column; gap:.55rem; }
+  button { width:100%; padding:.8rem .3rem; background:#fff; color:var(--ink); border:0; border-radius:0;
+           font:inherit; cursor:pointer; box-shadow:inset 0 0 0 2px #fff; }
+  button:hover { background:#f2fcff; }
+  button:active { background:#e3f6fb; }
+  button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  button.on { box-shadow:inset 0 0 0 2px var(--on); }
+  button:disabled { opacity:.5; cursor:default; }
+  #st { margin:.55rem 0 .35rem; min-height:1.1rem; text-align:center; font-size:.72rem;
+        overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  footer { font-size:.72rem; }
+</style>
+</head>
+<body>
+<h1>Sneaky Audio Player</h1>
+<main>
+  <button id="p">Play / Pause</button>
+  <button id="r">Repeat: no repeat</button>
+  <button id="s">Shuffle: off</button>
+  <button id="x">Stop Sneaky</button>
+</main>
+<p id="st" aria-live="polite">Ready</p>
+<footer>created by SY</footer>
+<script src="popup.js"></script>
+</body>
+</html>
