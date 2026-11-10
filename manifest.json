@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SNEAKY AUDIO PLAYER",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Finds the audio files on a page and plays them one by one.",
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "64": "icons/64.png", "128": "icons/128.png" },
   "action": {
@@ -13,7 +13,7 @@
   "minimum_chrome_version": "102",
   "browser_specific_settings": {
     "gecko": {
-      "id": "sneaky-audio-player@example.com",
+      "id": "sinayousefian2020@gmail.com",
       "strict_min_version": "109.0",
       "data_collection_permissions": { "required": ["none"] }
     }

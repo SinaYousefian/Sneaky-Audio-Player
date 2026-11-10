@@ -4,7 +4,7 @@
 
   const EXT = /\.(mp3|wav|ogg|oga|opus|m4a|aac|flac|weba)$/i;
   let list = [], order = [], pos = 0, a = null;
-  let m = 'idle';            // idle | play | pause
+  let mode = 'idle';            // idle | play | pause
   let rep = 0;               // 0 = off, 1 = repeat playlist, 2 = repeat one
   let shuf = false, none = false, blocked = false, errs = 0;
 
@@ -43,7 +43,7 @@
       const h = () => {
         removeEventListener('pointerdown', h, true);
         removeEventListener('keydown', h, true);
-        if (m === 'play' && a) go();
+        if (mode === 'play' && a) go();
       };
       addEventListener('pointerdown', h, true);
       addEventListener('keydown', h, true);
@@ -65,7 +65,7 @@
   const next = () => {
     if (++pos >= order.length) {
       if (rep !== 1) return stop();
-      const n = scan();            // rescan so audio added later is included
+      const n = scan();            // rescan so audio added later on is included too
       if (!n.length) return stop();
       list = n; build();
     }
@@ -74,29 +74,29 @@
 
   const stop = () => {
     if (a) { a.onended = a.onerror = a.onplaying = null; a.pause(); a.removeAttribute('src'); a.load(); a = null; }
-    m = 'idle'; list = []; order = []; pos = 0; blocked = false; errs = 0;
+    mode = 'idle'; list = []; order = []; pos = 0; blocked = false; errs = 0;
   };
 
   const toggle = () => {
-    if (m === 'idle') {
+    if (mode === 'idle') {
       list = scan();
       none = !list.length;
       if (none) return;
-      build(); m = 'play'; load();
-    } else if (m === 'play') { a.pause(); m = 'pause'; }
-    else { m = 'play'; go(); }
+      build(); mode = 'play'; load();
+    } else if (mode === 'play') { a.pause(); mode = 'pause'; }
+    else { mode = 'play'; go(); }
   };
 
   const name = () => {
     try { return decodeURIComponent(new URL(list[order[pos]]).pathname.split('/').pop()) || ''; } catch (_) { return ''; }
   };
 
-  const state = () => ({ m, rep, shuf, none, blocked, i: m === 'idle' ? 0 : pos + 1, n: list.length, t: m === 'idle' ? '' : name() });
+  const state = () => ({ m: mode, rep, shuf, none, blocked, i: mode === 'idle' ? 0 : pos + 1, n: list.length, t: mode === 'idle' ? '' : name() });
 
   chrome.runtime.onMessage.addListener((c, _, send) => {
     if (c === 't') toggle();
     else if (c === 'r') { rep = (rep + 1) % 3; if (a) a.loop = rep === 2; }
-    else if (c === 's') { shuf = !shuf; if (m !== 'idle') build(order[pos]); }
+    else if (c === 's') { shuf = !shuf; if (mode !== 'idle') build(order[pos]); }
     else if (c === 'x') { stop(); none = false; }
     send(state());
   });

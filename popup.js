@@ -1,20 +1,20 @@
 const $ = id => document.getElementById(id);
-const RL = ['no repeat', 'site', 'once'];
+const RL = ['no repeat', 'page', 'one'];
 let tabId;
 
-const draw = s => {
-  const playing = s.m === 'play';
-  $('p').textContent = playing ? 'Pause' : s.m === 'pause' ? 'Play' : 'Play / Pause';
+const draw = site => {
+  const playing = site.mode === 'play';
+  $('p').textContent = playing ? 'Pause' : site.mode === 'pause' ? 'Play' : 'Play / Pause';
   $('p').classList.toggle('on', playing);
-  $('r').textContent = 'Repeat: ' + RL[s.rep];
-  $('r').classList.toggle('on', s.rep > 0);
-  $('s').textContent = 'Shuffle: ' + (s.shuf ? 'on' : 'off');
-  $('s').classList.toggle('on', s.shuf);
+  $('r').textContent = 'Repeat: ' + RL[site.rep];
+  $('r').classList.toggle('on', site.rep > 0);
+  $('s').textContent = 'Shuffle: ' + (site.shuf ? 'on' : 'off');
+  $('s').classList.toggle('on', site.shuf);
   $('st').textContent =
-    s.none ? 'No audio files found on this page' :
-    s.blocked ? 'Click the page once to allow sound' :
-    s.m === 'idle' ? 'Ready' :
-    s.i + '/' + s.n + (s.t ? ' · ' + s.t : '');
+    site.none ? 'No audio files found on this page' :
+    site.blocked ? 'Click the page once to allow sound' :
+    site.mode === 'idle' ? 'Ready' :
+    site.i + '/' + site.n + (site.t ? ' · ' + site.t : '');
 };
 
 const send = async c => {
