@@ -1,6 +1,6 @@
 # 🥷🎧 Sneaky Audio Player
 
-A tiny browser extension that finds the audio files on a web page and plays them one after another, hands-free.
+A tiny browser extension that finds the audio files on a web page and plays them one after another, all by itself.
 
 Open a page full of audio clips, click **Play**, and let it run. No clicking each player one by one.
 
@@ -38,7 +38,7 @@ Click the extension's icon in your browser toolbar (the ninja wearing white head
 | Button | What it does |
 |---|---|
 | **Play / Pause** | Starts playing the first audio file found on the page. Click again to pause, and again to resume. |
-| **Repeat** | Click to cycle through three modes: **no repeat** (default), **site** (repeat the whole playlist), and **once** (repeat the current file over and over). |
+| **Repeat** | Click to cycle through three modes: **no repeat** (default), **page** (repeat the whole playlist on page), and **one** (repeat the current file over and over). |
 | **Shuffle** | Turns random order on or off. Turning it on while playing keeps the current track and shuffles the rest. |
 | **Stop Sneaky** | Stops everything and clears the playlist. The next Play starts again from the first file. |
 
@@ -63,7 +63,7 @@ When you open the menu, the extension places a small script into the current tab
 2. **Builds a playlist** in the order the items appear on the page, with no duplicates.
 3. **Plays the files one at a time** and moves to the next when one finishes.
 4. **Skips files that fail** to load, such as broken links or formats your browser can't play.
-5. **Re-scans the page** when the playlist ends in repeat-site mode, so audio added to the page meanwhile is picked up.
+5. **Re-scans the page** when the playlist ends in repeat-page mode, so audio added to the page meanwhile is picked up.
 
 The menu is only a remote control. The audio plays inside the page itself, which is why:
 
@@ -90,7 +90,7 @@ Please only play audio you have the right to listen to.
 2. Go to `chrome://extensions` (Edge: `edge://extensions`).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the folder.
-5. Click the puzzle-piece icon in the toolbar and **pin** Sneaky Audio Player.
+5. Click the puzzle-piece icon in the toolbar and **pin** Sneaky Audio Player for easy access to menu.
 
 After you change any file, press the reload arrow on the extension's card.
 
