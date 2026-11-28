@@ -1,4 +1,4 @@
-# 🥷🎧 Sneaky Audio Player
+# 🥷🎧 Sneaky Audio Player 🎧🥷
 
 A tiny browser extension that finds the audio files on a web page and plays them one after another, all by itself.
 
